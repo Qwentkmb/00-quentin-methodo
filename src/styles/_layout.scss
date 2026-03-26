@@ -23,7 +23,7 @@ body {
   grid-auto-flow: column;
   align-items: center;
   text-align: center;
-  border: 1px solid;
+  //border: 1px solid;
   padding: 30px 0 30px 0;
   justify-content: center;
   gap: 60px;
@@ -56,7 +56,7 @@ body {
   }
 
   &__lang {
-    border: 1px solid;
+    border: 2px solid;
     border-radius: 8px;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -100,7 +100,7 @@ body {
     display: flex;
     justify-self: center;
     //width: clamp(30rem, 60vw, 120rem);
-    height: 50vh;
+    //height: 50vh;
     background-image: url('../images/pattern.svg');
     background-size: 2.5rem;
     background-size: auto;
@@ -134,6 +134,12 @@ body {
       background-color: var(--color-primary);
       font-size: var(--font-text2);
       font-weight: bold;
+
+      &:hover {
+        color: var(--color-text-secondary);
+        //background-color: var(--color-secondary);
+        filter: brightness(1);
+      }
     }
 
     &__category {
@@ -144,12 +150,20 @@ body {
       background-color: var(--color-text-primary);
       font-size: var(--font-text2);
       font-weight: bold;
+
+      &:hover {
+        color: var(--color-text-primary);
+        background-color: var(--color-bg1);
+      }
     }
   }
 }
 
+
+//////////////////////////
+//SECTION CARDS
 .features {
-  border: 1px solid #FFD261;
+  //border: 1px solid #FFD261;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   padding: 10px;
@@ -179,7 +193,750 @@ body {
     margin-bottom: 10px;
   }
 
-  &__subtitle {
+  &__text {
+    font-size: var(--font-text3);
+  }
+}
+
+
+
+
+//////////////////////////
+//SECTION LEADERBOARD + CITATION
+.spotlight {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 80px 8rem;
+  gap: 4rem;
+
+  &__leaderboard-title {
+    font-size: var(--font-subtitle);
+    font-weight: 700;
+    color: #f25d00;
+    margin-bottom: 2rem;
+  }
+
+  &__leaderboard-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  &__leaderboard-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     font-size: var(--font-text2);
+  }
+
+  &__rank {
+    color: #f25d00;
+    min-width: 20px;
+  }
+
+  &__name {
+    font-weight: 600;
+    flex: 1;
+  }
+
+  &__score {
+    strong {
+      color: #f25d00;
+      font-weight: 600; }
+  }
+
+  &__date {
+    color: var(--color-text-primary);
+    font-size: var(--font-text3);
+    margin-left: auto;
+  }
+
+  &__divider {
+    width: 1px;
+    height: 150px;
+    background-color: #dddddd;
+    justify-self: center;
+  }
+
+  &__quote {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  &__quote-text {
+    font-size: var(--font-subtitle);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    line-height: 1.5;
+  }
+
+  &__quote-mark {
+    color: #f25d00;
+    font-size: var(--font-subtitle);
+  }
+
+  &__quote-sub {
+    font-size: var(--font-text2);
+    font-weight: 600;
+  }
+
+  &__quote-btn {
+    padding: 10px 24px;
+    border: 1.5px solid #1a1a1a;
+    background-color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    &:hover {
+      background-color: var(--color-bg2);
+      color: var(--color-text-secondary);
+      border: white 1px solid;
+    }
+  }
+}
+
+
+
+/////////////////////
+//FOOTER 
+.footer {
+  background-color: #2a2a2a;
+
+  // ---- La bande dorée en haut du footer ----
+  &__stripe {
+    height: 10px;
+    background: var(--color-primary);
+  }
+
+  // ---- Le contenu principal (3 colonnes) ----
+  &__content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;  // Brand plus large que les 2 nav
+    gap: 3rem;
+    padding: 60px 8rem;
+  }
+
+  // ---- Colonne brand ----
+  &__brand-name {
+    font-size: var(--font-text3);
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  &__brand-desc {
+    color: #aaaaaa;
+    font-size: var(--font-text3);
+    line-height: 1.5;
+    max-width: 200px;
+  }
+
+  // ---- Colonnes navigation et resources ----
+  &__nav-title {
+    font-size: var(--font-text3);
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+  }
+
+  &__nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    a {
+      // On cible les <a> à l'intérieur de la liste
+      color: #cccccc;
+      text-decoration: none;
+      font-size: var(--font-text3);
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: var(--color-primary);
+      }
+    }
+  }
+
+  // ---- Bas du footer (copyright) ----
+  &__bottom {
+    border-top: 1px solid #3a3a3a;   // Ligne de séparation
+    padding: 20px 8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: #777777;
+    font-size: var(--font-text3);
+    background-color: #222222;
+  }
+
+  &__logo {
+    width: 2%;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//////////////////////////////////////////////
+//OVERLAY PROFIL
+.overlay {
+  // position: fixed = reste en place même quand on scroll
+  // Il couvre TOUTE la fenêtre du navigateur
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  // Pour centrer la carte au milieu de l'écran
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  // z-index très élevé = par-dessus TOUT le reste
+  z-index: 1000;
+
+  // Caché par défaut — le JS l'affichera au clic
+  display: none;
+
+  // Quand il a la classe .is-visible, il s'affiche
+  &.is-visible {
+    display: flex;
+  }
+
+  // ---- Le fond sombre derrière la carte ----
+  &__backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75); // Noir à 75% de transparence
+    cursor: pointer; // Curseur main = indique qu'on peut cliquer
+  }
+
+  // ---- La carte blanche centrale ----
+  &__card {
+    position: relative; // Au-dessus du backdrop
+    z-index: 1;
+    background-color: #222222;
+    border: 2px solid #3a3a3a;
+    border-radius: 16px;
+    padding: 3rem;
+    width: 100%;
+    max-width: 600px; // Largeur max de la carte
+    display: flex;
+    flex-direction: column;
+    //align-items: center;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  // ---- Titre "PROFILE" ----
+  &__title {
+    font-size: var(--font-title);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+  }
+
+  &__subtitle {
+    font-size: var(--font-text1);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+  }
+
+  &__desc {
+    font-size: var(--font-text3);
+    color: #aaaaaa;
+    margin-top: -1rem; // Rapproche du sous-titre
+  }
+
+  // ---- Les 3 personnages ----
+  &__characters {
+    display: flex;
+    gap: 4rem;
+    justify-content: center;
+    align-items: flex-end;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  &__character {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.5; // Les non-sélectionnés sont en transparence
+    transition: opacity 0.2s ease;
+    cursor: pointer;
+
+    // Le personnage sélectionné est pleinement visible
+    &--selected {
+      opacity: 1;
+    }
+
+    &-name {
+      font-size: var(--font-text3);
+      color: var(--color-primary);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    // Cache le bouton radio par défaut (trop moche)
+    input[type="radio"] {
+      accent-color: var(--color-primary); // Couleur du radio sélectionné
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+  }
+
+  // ---- Champ nickname ----
+  &__field {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  &__label {
+    font-size: var(--font-text3);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  &__input {
+    width: 100%;
+    background: #2c2c2c;
+    //border: none;
+    //border-bottom: 1.5px solid var(--color-primary);
+    border: 1.5px solid #3a3a3a; 
+    border-radius: 10px;// Soulignement doré
+    padding: 8px 0;
+    padding-left: 12px;
+    color: var(--color-text-secondary);
+    font-size: var(--font-text2);
+    outline: none; // Enlève le contour bleu par défaut
+
+    &::placeholder {
+      color: #555;
+    }
+
+    &:hover {
+       border: 1.5px solid var(--color-primary); 
+    }
+  }
+
+  // ---- Bouton START QUIZ ----
+  &__btn {
+    width: 100%;
+    padding: 16px;
+    background-color: var(--color-primary);
+    color: var(--color-text-primary);
+    border: none;
+    border-radius: 10px;
+    font-size: var(--font-text2);
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      filter: brightness(1.1); // Légèrement plus lumineux au survol
+    }
+  }
+}
+
+
+
+
+
+
+//////////////////////////////
+//OVERLAY CATEGORY
+// ---- Description sous le sous-titre ----
+
+.overlay {
+&__title-c {
+  font-size: var(--font-subtitle);
+  color: var(--color-text-secondary);
+}
+
+
+// ---- Liste des catégories ----
+&__category-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  //display: grid;
+  //grid-template-columns: 1fr 1fr;
+}
+
+// ---- Chaque ligne de catégorie ----
+&__category-item {
+  font-size: var(--font-text3);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  border: 2px solid #3a3a3a;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  color: var(--color-text-secondary);
+  font-size: var(--font-text3);
+  font-weight: 600;
+  letter-spacing: 1px;
+
+  // Cache le radio button natif (moche par défaut)
+  input[type="radio"] {
+    display: none;
+  }
+
+  // Le faux radio button — un cercle vide
+  /*
+  &::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    min-width: 16px;       // Empêche le cercle de rétrécir
+    border-radius: 50%;
+    border: 2px solid #aaaaaa;
+    transition: all 0.15s ease;
+  }
+  */
+
+  // Quand le radio button caché est coché :
+  // le label parent reçoit le style "actif"
+  &:has(input:checked) {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: var(--color-primary);
+
+    // Le cercle devient doré et rempli
+    &::before {
+      background-color: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+  }
+
+  &:hover:not(:has(input:checked)) {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-color: #555555;
+  }
+}
+
+// ---- Footer avec les deux boutons ----
+&__category-footer {
+  //display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+// ---- Bouton CANCEL ----
+&__cancel {
+  //flex: 1;
+  padding: 14px;
+  background: transparent;
+  border: 2px solid #3a3a3a;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  font-size: var(--font-text2);
+  letter-spacing: 1px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: var(--color-bg1);
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/////////////////////
+// PAGE QUIZ
+
+// La navbar du quiz est différente : logo à gauche, bouton STOP à droite
+.quiz {
+
+  // ---- Bande noire en haut avec la progression ----
+  &__topbar {
+    background-color: var(--color-text-primary);
+    padding: 1rem 8rem;
+  }
+
+  &__progress-header {
+    display: flex;
+    justify-content: space-between; // Label à gauche, % à droite
+    margin-bottom: 0.5rem;
+  }
+
+  &__progress-label {
+    font-size: var(--font-text3);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    letter-spacing: 1px;
+  }
+
+  &__progress-percent {
+    font-size: var(--font-text3);
+    color: var(--color-text-secondary);
+  }
+
+  // La barre de fond (grise)
+  &__progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: #3a3a3a;
+    border-radius: 4px;
+    overflow: hidden; // Cache ce qui dépasse les bords arrondis
+  }
+
+  // La barre de remplissage (violette)
+  &__progress-fill {
+    height: 100%;
+    background-color: var(--color-secondary); // Ton violet
+    border-radius: 4px;
+    transition: width 0.4s ease; // Animation quand la largeur change
+  }
+
+  // ---- Zone dorée ----
+  &__arena {
+    background-color: var(--color-primary); // Fond jaune doré
+    background-image: url('../images/pattern3.svg');
+    background-size: auto;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 8rem;
+  }
+
+  // ---- La carte blanche ----
+  &__card {
+    background-color: var(--color-text-primary);
+    border-radius: 16px;
+    border: 4px solid white;
+    padding: 3rem;
+    width: 100%;
+    max-width: 750px;
+    // Ombre portée pour l'effet "carte soulevée"
+    //box-shadow: 8px 8px 0px #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  // ---- La citation ----
+  &__quote {
+    font-size: var(--font-subtitle);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+
+  // ---- Les 4 choix ----
+  &__choices {
+    //display: flex;
+    //flex-direction: column; // Empilés verticalement
+    gap: 1rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  &__choice {
+    width: 100%;
+    padding: 1.2rem 1.5rem;
+    text-align: left;
+    font-size: var(--font-text3);
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--color-text-secondary);
+    background-color: var(--color-text-primary);
+    border: 1.5px solid var(--color-bg1);
+    border-radius: 10px;
+    cursor: pointer;
+    // Décalage de l'ombre à droite et en bas
+    //box-shadow: 4px 4px 0px #1a1a1a;
+    //transition: all 0.15s ease;
+
+    &:hover {
+      color: var(--color-text-primary);
+      background-color: var(--color-primary);
+      // Au survol : l'ombre se réduit (effet d'enfoncement)
+      //box-shadow: 2px 2px 0px #1a1a1a;
+      //transform: translate(2px, 2px); // Se déplace légèrement
+    }
+
+    // Quand un choix est sélectionné
+    &.is-selected {
+      color: var(--color-text-primary);
+      background-color: var(--color-primary);
+      border-color: #1a1a1a;
+    }
+  }
+
+  // ---- Pied de carte avec bouton valider ----
+  &__footer {
+    display: flex;
+    justify-content: flex-end; // Bouton collé à droite
+  }
+
+  &__submit {
+    padding: 14px 32px;
+    background-color: var(--color-secondary); // Gris quand désactivé
+    color: #888888;
+    border: none;
+    border-radius: 8px;
+    font-size: var(--font-text3);
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: not-allowed; // Curseur "interdit" quand désactivé
+    transition: all 0.2s ease;
+
+    // Quand le bouton est activé (après avoir choisi une réponse)
+    &:not([disabled]) {
+      background-color: var(--color-primary);
+      color: var(--color-text-primary);
+      cursor: pointer;
+      &:hover {
+        background-color: var(--color-primary);
+      }
+    }
+  }
+
+  // ---- Bouton STOP QUIZ dans la navbar ----
+  &__stop-btn {
+    border: 2px solid #1a1a1a;
+    background: var(--color-bg1);
+    padding: 10px 20px;
+    font-weight: 600;
+    font-size: var(--font-text3);
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 8px;
+    justify-self: end;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: #1a1a1a;
+      color: white;
+    }
+  }
+
+
+
+
+
+
+
+
+
+  // FEEDBACK QUIZ
+
+  // Bonne réponse — vert
+  &__choice.is-correct {
+    background-color: #22c55e;
+    color: white;
+    border-color: #16a34a;
+  }
+
+  // Mauvaise réponse — rouge
+  &__choice.is-wrong {
+    background-color: #ef4444;
+    color: white;
+    border-color: #dc2626;
+  }
+
+  // Feedback sous la carte
+  &__feedback {
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    font-size: var(--font-text2);
+    font-weight: 700;
+    text-align: center;
+
+    &--correct {
+      background-color: rgba(34, 197, 94, 0.15);
+      border: 2px solid #22c55e;
+      color: #22c55e;
+    }
+
+    &--wrong {
+      background-color: rgba(239, 68, 68, 0.15);
+      border: 2px solid #ef4444;
+      color: #ef4444;
+    }
   }
 }

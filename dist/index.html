@@ -34,6 +34,9 @@
     </nav>
   </header>
 
+
+
+
   <main>
     <section class="hero">
 
@@ -60,7 +63,7 @@
             <div class="features__card">
               <div class="features__icon">B</div>
               <h3 class="features__title">Track Progress</h3>
-              <p>Watch your score climb as you correctly identify quotes.</p>
+              <p class="features__text">Watch your score climb as you correctly identify quotes.</p>
             </div>
 
             <div class="features__card">
@@ -68,17 +71,276 @@
               <h3 class="features__title">Get Feedback</h3>
               <p class="features__text">Receive personalized feedback based on your performance.</p>
             </div>
-        
+
+          </section>  
+
+          </div>  
+        </div>  
+      </div>  
+    </section>
+
+
+    
+
+    <!-- ========== SECTION LEADERBOARD + CITATION ========== -->
+    <section class="spotlight">
+
+      <!-- Colonne gauche : classement -->
+      <div class="spotlight__leaderboard">
+        <h2 class="spotlight__leaderboard-title">Top Players This Week</h2>
+        <ul class="spotlight__leaderboard-list">
+          <li class="spotlight__leaderboard-item">
+            <span class="spotlight__rank">1.</span>
+            <span class="spotlight__name">SQUEEZI</span>
+            <span class="spotlight__score">— <strong>20/20</strong></span>
+            <span class="spotlight__date">MAR 22 [ 20:21 ]</span>
+          </li>
+          <li class="spotlight__leaderboard-item">
+            <span class="spotlight__rank">2.</span>
+            <span class="spotlight__name">PERCEPTOR</span>
+            <span class="spotlight__score">— <strong>20/20</strong></span>
+            <span class="spotlight__date">MAR 21 [ 19:22 ]</span>
+          </li>
+          <li class="spotlight__leaderboard-item">
+            <span class="spotlight__rank">3.</span>
+            <span class="spotlight__name">JORDAN KDI...</span>
+            <span class="spotlight__score">— <strong>20/20</strong></span>
+            <span class="spotlight__date">MAR 21 [ 15:55 ]</span>
+          </li>
+        </ul>
       </div>
-    </div>
-    </section>
 
-    <section>
-      NEXT SECTION
-    </section>
+      <!-- Séparateur vertical -->
+      <div class="spotlight__divider"></div>
 
+      <!-- Colonne droite : citation mystère -->
+      <div class="spotlight__quote">
+        <p class="spotlight__quote-text">
+          <span class="spotlight__quote-mark">"</span>
+          May the Force be with you.
+          <span class="spotlight__quote-mark">"</span>
+        </p>
+        <p class="spotlight__quote-sub">— Guess the movie!</p>
+        <button class="spotlight__quote-btn">REVEAL ANSWER</button>
+      </div>
+
+    </section>
+    
+    
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+
+      <!-- Bande dorée décorative -->
+      <div class="footer__stripe"></div>
+
+      <!-- Contenu du footer -->
+      <div class="footer__content">
+
+        <!-- Colonne 1 : Brand -->
+        <div class="footer__brand">
+          <p class="footer__brand-name">Movie Kings</p>
+          <p class="footer__brand-desc">Ultimate Movie Quiz to challenge your friends.</p>
+        </div>
+
+        <!-- Colonne 2 : Navigation -->
+        <div class="footer__nav">
+          <p class="footer__nav-title">Navigation</p>
+          <ul class="footer__nav-list">
+            <li><a href="">Home</a></li>
+            <li><a href="">Start Quiz</a></li>
+            <li><a href="">Results</a></li>
+            <li><a href="">About</a></li>
+          </ul>
+        </div>
+
+        <!-- Colonne 3 : Resources -->
+        <div class="footer__nav">
+          <p class="footer__nav-title">Resources</p>
+          <ul class="footer__nav-list">
+            <li><a href="">IMDb</a></li>
+            <li><a href="">Sight & Sound</a></li>
+            <li><a href="">Rotten Tomatoes</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bas du footer -->
+      <div class="footer__bottom">
+        <img src="/src/images/Mascotte/enjoy.svg" alt="" width="50" class="footer__logo">
+        <p>© 2026 Movie Kings</p>
+      </div>
+
+    </footer>
 
   </main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ========== OVERLAY PROFIL ========== -->
+<div class="overlay" id="overlay">
+
+  <!-- Le fond sombre cliquable (pour fermer) -->
+  <div class="overlay__backdrop" onclick="closeOverlay()"></div>
+
+
+  <!-- La carte centrale -->
+  <div class="overlay__card">
+
+    <h2 class="overlay__title">Profile</h2>
+    <p class="overlay__subtitle">Who are you ?</p>
+    <p class="overlay__desc">Are you a king, a queen or ...</p>
+
+    <!-- Les 3 personnages -->
+    <div class="overlay__characters">
+
+      <div class="overlay__character">
+        <img src="/src/images/Mascotte/enjoy.svg" alt="King" width="80">
+        <p class="overlay__character-name">king</p>
+        <input type="radio" name="character" value="king">
+      </div>
+
+      <div class="overlay__character overlay__character--selected">
+        <img src="/src/images/Mascotte/enjoy.svg" alt="No Binari" width="100">
+        <p class="overlay__character-name">no binari</p>
+        <input type="radio" name="character" value="nobinari" checked>
+      </div>
+
+      <div class="overlay__character">
+        <img src="/src/images/Mascotte/enjoy.svg" alt="Quiz Queen" width="80">
+        <p class="overlay__character-name">queen</p>
+        <input type="radio" name="character" value="queen">
+      </div>
+
+    </div>
+
+    <!-- Champ pseudo -->
+    <div class="overlay__field">
+      <label class="overlay__label">Nickname</label>
+      <input type="text" class="overlay__input" placeholder="Enter your nickname">
+    </div>
+
+    <!-- Bouton -->
+    <a href="quiz.html"><button class="overlay__btn">START QUIZ</button></a>
+
+  </div>
+</div>
+
+
+
+<!-- ========== OVERLAY CATÉGORIES ========== -->
+<div class="overlay" id="overlayCategory">
+
+  <div class="overlay__backdrop" onclick="closeCategoryOverlay()"></div>
+
+  <div class="overlay__card">
+
+    <h2 class="overlay__title-c">SELECT CATEGORY</h2>
+    <p class="overlay__desc">Choose a movie category to focus your quiz, or select "All Categories" for a mixed experience.</p>
+
+    <!-- Les catégories comme radio buttons -->
+    <div class="overlay__category-list">
+
+      <label class="overlay__category-item">
+        <input type="radio" name="category" value="all" checked>
+        <span>ALL CATEGORIES</span>
+      </label>
+
+      <label class="overlay__category-item">
+        <input type="radio" name="category" value="action">
+        <span>ACTION</span>
+      </label>
+
+      <label class="overlay__category-item">
+        <input type="radio" name="category" value="drama">
+        <span>DRAMA</span>
+      </label>
+
+      <label class="overlay__category-item">
+        <input type="radio" name="category" value="thriller">
+        <span>THRILLER</span>
+      </label>
+
+      <label class="overlay__category-item">
+        <input type="radio" name="category" value="romance">
+        <span>ROMANCE</span>
+      </label>
+
+      <label class="overlay__category-item">
+        <input type="radio" name="category" value="scifi">
+        <span>SCI-FI</span>
+      </label>
+
+      <label class="overlay__category-item">
+        <input type="radio" name="category" value="fantasy">
+        <span>FANTASY</span>
+      </label>
+
+    </div>
+
+    <!-- Boutons du bas -->
+    <div class="overlay__category-footer">
+      <button class="overlay__cancel" onclick="closeCategoryOverlay()">CANCEL</button>
+      <a href="quiz.html">
+        <button class="overlay__btn">START QUIZ</button>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+  // Ouvrir l'overlay quand on clique sur "Start Quiz"
+  document.querySelector('.hero__btn__start').addEventListener('click', function() {
+    document.getElementById('overlay').classList.add('is-visible');
+  });
+
+  // Fermer l'overlay
+  function closeOverlay() {
+    document.getElementById('overlay').classList.remove('is-visible');
+  }
+
+
+
+
+  // Ouvrir l'overlay catégories
+document.querySelector('.hero__btn__category').addEventListener('click', function() {
+  document.getElementById('overlayCategory').classList.add('is-visible');
+});
+
+// Fermer l'overlay catégories
+function closeCategoryOverlay() {
+  document.getElementById('overlayCategory').classList.remove('is-visible');
+}
+
+// Sélection d'une catégorie
+document.querySelectorAll('.overlay-category__item').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    // Enlève la sélection active de tous
+    document.querySelectorAll('.overlay-category__item').forEach(function(b) {
+      b.classList.remove('overlay-category__item--active');
+    });
+    // Ajoute sur celui cliqué
+    this.classList.add('overlay-category__item--active');
+  });
+});
+</script>
 
 </body>
 </html>

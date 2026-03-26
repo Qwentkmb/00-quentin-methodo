@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Kings — Quiz</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <!-- On réutilise le même fichier CSS ! -->
+</head>
+<body>
+
+  <!-- ===== NAVBAR (identique à index.html) ===== -->
+  <header>
+    <nav class="navbar">
+      <div class="navbar__logo">
+        <img src="/src/images/Mascotte/enjoy.svg" alt="" width="50">
+        <span class="navbar__logo-text">Movie Kings</span>
+      </div>
+      <div class="navbar__lang">
+        <button class="navbar__lang__EN">EN</button>
+        <button class="navbar__lang__FR">FR</button>
+      </div>
+      <button class="quiz__stop-btn">STOP QUIZ</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="quiz">
+
+      <!-- Bande noire + barre de progression -->
+      <div class="quiz__topbar">
+        <div class="quiz__progress-header">
+          <span class="quiz__progress-label">QUESTION 1 OF 5</span>
+          <span class="quiz__progress-percent">20%</span>
+        </div>
+        <div class="quiz__progress-bar">
+          <div class="quiz__progress-fill" style="width: 20%"></div>
+        </div>
+      </div>
+
+      <!-- Zone dorée avec la carte blanche -->
+      <div class="quiz__arena">
+
+        <!-- La carte de question -->
+        <div class="quiz__card">
+
+          <!-- La citation -->
+          <p class="quiz__quote">"Here's looking at you, kid."</p>
+
+          <!-- Les 4 choix de réponse -->
+          <div class="quiz__choices">
+            <button class="quiz__choice">CASABLANCA</button>
+            <button class="quiz__choice">GONE WITH THE WIND</button>
+            <button class="quiz__choice">THE MALTESE FALCON</button>
+            <button class="quiz__choice">CITIZEN KANE</button>
+          </div>
+
+          <!-- Bouton valider -->
+          <div class="quiz__footer">
+            <button class="quiz__submit" disabled>SUBMIT ANSWER</button>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+
+
+
+
+<script>
+/*
+  // Quand on clique sur un choix de réponse
+  document.querySelectorAll('.quiz__choice').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+
+      // Enlève la sélection de tous les boutons
+      document.querySelectorAll('.quiz__choice').forEach(function(b) {
+        b.classList.remove('is-selected');
+      });
+
+      // Ajoute la sélection sur celui qu'on a cliqué
+      this.classList.add('is-selected');
+
+      // Active le bouton "SUBMIT ANSWER"
+      document.querySelector('.quiz__submit').removeAttribute('disabled');
+    });
+  });
+*/
+
+
+
+
+  const BONNE_REPONSE = 'CASABLANCA';
+
+  // Sélection d'un choix
+  document.querySelectorAll('.quiz__choice').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.quiz__choice').forEach(function(b) {
+        b.classList.remove('is-selected');
+      });
+      this.classList.add('is-selected');
+      document.querySelector('.quiz__submit').removeAttribute('disabled');
+    });
+  });
+
+  // Clic sur SUBMIT
+  document.querySelector('.quiz__submit').addEventListener('click', function() {
+    const selection = document.querySelector('.quiz__choice.is-selected');
+    if (!selection) return;
+
+    const reponse = selection.textContent;
+
+    // On sauvegarde la réponse choisie dans la mémoire du navigateur
+    localStorage.setItem('reponseChoisie', reponse);
+    localStorage.setItem('bonneReponse', BONNE_REPONSE);
+
+    // On redirige selon si c'est bon ou mauvais
+    if (reponse === BONNE_REPONSE) {
+      window.location.href = 'quiz-correct.html';
+    } else {
+      window.location.href = 'quiz-wrong.html';
+    }
+  });
+</script>
+
+
+</body>
+</html>

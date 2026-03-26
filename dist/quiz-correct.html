@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Kings — Correct !</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <div class="navbar__logo">
+        <img src="/src/images/Mascotte/enjoy.svg" alt="" width="50">
+        <span class="navbar__logo-text">Movie Kings</span>
+      </div>
+      <div class="navbar__lang">
+        <button class="navbar__lang__EN">EN</button>
+        <button class="navbar__lang__FR">FR</button>
+      </div>
+      <button class="quiz__stop-btn">STOP QUIZ</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="quiz">
+
+      <div class="quiz__topbar">
+        <div class="quiz__progress-header">
+          <span class="quiz__progress-label">QUESTION 1 OF 5</span>
+          <span class="quiz__progress-percent">20%</span>
+        </div>
+        <div class="quiz__progress-bar">
+          <div class="quiz__progress-fill" style="width: 20%"></div>
+        </div>
+      </div>
+
+      <div class="quiz__arena">
+        <div class="quiz__card">
+
+          <p class="quiz__quote">"Here's looking at you, kid."</p>
+
+          <div class="quiz__choices">
+            <!-- Le JS va colorier les boutons automatiquement -->
+            <button class="quiz__choice" id="choice-1">CASABLANCA</button>
+            <button class="quiz__choice" id="choice-2">GONE WITH THE WIND</button>
+            <button class="quiz__choice" id="choice-3">THE MALTESE FALCON</button>
+            <button class="quiz__choice" id="choice-4">CITIZEN KANE</button>
+          </div>
+
+          <!-- Le feedback vert -->
+          <div class="quiz__feedback quiz__feedback--correct">
+            <p>✓ Correct ! Well done !</p>
+          </div>
+
+          <div class="quiz__footer">
+            <a href="quiz2.html">
+              <button class="quiz__submit">NEXT QUESTION →</button>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+<script>
+  // On relit la réponse choisie depuis la mémoire du navigateur
+  const reponseChoisie = localStorage.getItem('reponseChoisie');
+
+  // On colorie le bouton qui correspond à la réponse choisie en vert
+  document.querySelectorAll('.quiz__choice').forEach(function(btn) {
+    if (btn.textContent === reponseChoisie) {
+      btn.classList.add('is-correct');
+    }
+    // Désactive tous les boutons (page de résultat, plus cliquable)
+    btn.disabled = true;
+  });
+</script>
+
+</body>
+</html>
